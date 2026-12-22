@@ -346,10 +346,10 @@ def sparsification_floor(model: CostModel, n_nodes: int, n_edges: int, d: int) -
 #
 # SCOPE, which must travel with any use of this model. One (dataset,
 # architecture, width, depth), one machine, one session-level thermal state.
-# Absolute step times are NOT comparable across sessions on a laptop GPU: one
-# ogbn-arxiv sweep implies a 51.5 ms uncompressed step where a spot measurement
-# in another session recorded 38.0 ms, a 35% difference at identical
-# configuration. Ratios within one session are what the budget needs and what
+# Absolute step times are NOT comparable across sessions on the
+# RTX 4060 Laptop GPU: one ogbn-arxiv sweep implies a 51.5 ms uncompressed step
+# where a spot measurement in another session recorded 38.0 ms, a 35%
+# difference at identical configuration. Ratios within one session are what the budget needs and what
 # this model is for.
 
 

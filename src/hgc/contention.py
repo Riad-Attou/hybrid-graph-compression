@@ -12,8 +12,8 @@ arms may be timed against a quiet chassis and its contraction arms against a
 full one. Nothing errors, no row looks wrong, and the two arms are no longer
 comparable to each other -- which is the whole content of a matched-budget
 comparison. The project already learned the same lesson at smaller scale, when
-two concurrent sweeps on one laptop GPU inflated both by about a factor of two
-and cost two datasets.
+two concurrent sweeps on the RTX 4060 Laptop GPU inflated both by about a factor
+of two and cost two datasets.
 
 So every timed region records what the accelerator actually did: the clock it
 held rather than the clock it advertises, its temperature, why it was throttled
