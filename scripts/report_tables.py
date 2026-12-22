@@ -4,10 +4,12 @@
     python scripts/report_tables.py --list
 
 Each table is computed from the records under results/ and printed at the
-precision the thesis gives it, one plain-text table per label. Only
-``tab:datasets`` reads more: the two datasets themselves, for their node,
-edge, feature, class and split counts. A thesis value that no record carries
-is named on its own line instead of being printed as a number.
+precision the thesis gives it, one plain-text table per label. Three
+reports read the datasets themselves: ``tab:datasets`` for the node, edge,
+feature, class and split counts, ``design-permutation`` for the permutation
+check of ``tab:design``, and ``homophily`` for the adjusted homophily the
+thesis quotes. A thesis value that no record carries is named on its own line
+instead of being printed as a number.
 """
 
 from __future__ import annotations
@@ -464,7 +466,66 @@ def table_design() -> None:
     show("tab:design -- design decisions on ogbn-arxiv, depth-8 relative propagation error",
          ["decision", "b", "rejected -> adopted", "detail"], rows,
          ["Not in the run records: the open-loop allocation's achieved budgets (0.70 and "
-          "0.80 aimed) and the permutation check of effective rank and CKA."])
+          "0.80 aimed). The permutation check of effective rank and CKA reads the dataset: "
+          "--table design-permutation."])
+
+
+#: Random node permutations of the design table's permutation check.
+PERMUTATIONS = 5
+#: Propagation depth of the linear proxy.
+PROXY_DEPTH = 8
+
+
+def table_design_permutation() -> None:
+    """Permuting node identity on ogbn-arxiv: effective rank cannot see it, CKA can."""
+    import datasets as D
+    import torch
+
+    from hgc import metrics
+    from hgc.graphs import Graph
+    from hgc.propagate import normalised_adjacency, propagate
+
+    edge_index, n, x = D.load("ogbn-arxiv")
+    g = Graph(edge_index, x, n)
+    h = propagate(normalised_adjacency(g), g.x, PROXY_DEPTH)[-1].double()
+    rank = metrics.effective_rank(h)
+    rank_change, cka = [], []
+    for seed in range(PERMUTATIONS):
+        perm = torch.randperm(n, generator=torch.Generator().manual_seed(seed))
+        rank_change.append(abs(metrics.effective_rank(h[perm]) - rank))
+        cka.append(metrics.linear_cka(h, h[perm]))
+    show("tab:design -- permuting node identity on ogbn-arxiv, depth-8 propagated features",
+         ["measure", "unpermuted", "permuted, largest of the permutations", "reading"],
+         [["effective rank", f"{rank:.3f}", f"change {max(rank_change):.1e}",
+           "moves by 0"],
+          ["linear CKA", "1", f"{max(cka):.1e}", "falls from 1 to below 0.0001"]],
+         [f"{PERMUTATIONS} random permutations of the {n} nodes; float64."])
+
+
+#: The graphs whose adjusted homophily the thesis quotes.
+HOMOPHILY_GRAPHS = ("tolokers", "flickr")
+
+
+def table_homophily() -> None:
+    """Edge and adjusted homophily (Platonov et al. 2023) from each graph's labels."""
+    import datasets as D
+    import torch
+
+    rows = []
+    for name in HOMOPHILY_GRAPHS:
+        edge_index, n, _ = D.load(name)
+        y, _ = D.load_task(name, n)
+        row, col = edge_index
+        edge = (y[row] == y[col]).double().mean().item()
+        degree_ = torch.bincount(torch.cat([row, col]), minlength=n).double()
+        by_class = torch.zeros(int(y.max()) + 1, dtype=torch.double)
+        by_class.index_add_(0, y.long(), degree_)
+        chance = ((by_class / (2 * row.numel())) ** 2).sum().item()
+        rows.append([name, f"{edge:.3f}", f"{(edge - chance) / (1 - chance):.3f}"])
+    show("homophily -- edge and adjusted homophily",
+         ["graph", "edge homophily", "adjusted homophily"], rows,
+         ["Adjusted homophily subtracts the edge homophily expected from the degree-weighted "
+          "class shares and rescales by its complement."])
 
 
 def table_geometry() -> None:
@@ -900,13 +961,15 @@ TABLES = {
     "tab:memory-model": table_memory_model,
     "tab:forecasts": table_forecasts,
     "tab:predictions": table_predictions,
+    "design-permutation": table_design_permutation,
+    "homophily": table_homophily,
 }
 
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--table", choices=sorted(TABLES), action="append", default=[],
-                   help="thesis table label; repeat for several")
+                   help="thesis table label or report name; repeat for several")
     p.add_argument("--list", action="store_true", help="list the tables this prints")
     args = p.parse_args()
     if args.list or not args.table:

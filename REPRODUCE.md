@@ -356,6 +356,13 @@ python scripts/calibrate_runtime.py --audit --out results/rebuilt/runtime_calibr
 python scripts/calibrate_memory.py --out results/rebuilt/memory_calibration.json
 ```
 
+`scripts/report_tables.py`: Print the thesis tables that no other report prints, from the run records.
+
+```sh
+python scripts/report_tables.py --table homophily
+python scripts/report_tables.py --table design-permutation
+```
+
 ## Platforms
 
 The runs were made on an RTX 4060 Laptop GPU and an RTX 3090. Each row is one

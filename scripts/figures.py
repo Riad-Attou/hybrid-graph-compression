@@ -487,7 +487,8 @@ def fig_floors():
     # Both columns are measured end to end, by different routes:
     #
     #   memory  -- both endpoints, one session each:
-    #              0.9735 = 1021.0 / 1048.8 MB, 0.5034 = 1396.58 / 2774.04 MB.
+    #              0.9735 = 1021.0 / 1048.8 MB, 0.9871 = 2157.588 / 2185.791 MB
+    #              (floor_arxiv_fwd.json), 0.5034 = 1396.58 / 2774.04 MB.
     #   runtime -- ogbn-arxiv from floor_arxiv_{fwd,rev}.json, both endpoints
     #              in one session and reproduced with the budget order
     #              reversed; Reddit from mem_uncompressed_reddit.json. The
@@ -497,7 +498,7 @@ def fig_floors():
     # See scripts/calibrate_runtime.py. Keep the fourth field: it marks a value
     # as predicted rather than measured, and something will need it again.
     conf = [("ogbn-arxiv\nGCN depth 2", 13.7, 0.7343, 0.9735, False),
-            ("ogbn-arxiv\nGCN depth 4", 13.7, 0.7656, 0.9880, False),
+            ("ogbn-arxiv\nGCN depth 4", 13.7, 0.7656, 0.9871, False),
             ("Reddit\nGCN depth 2", 492, 0.0666, 0.5034, False)]
     use_style()
     fig, ax = plt.subplots(figsize=(TEXTWIDTH, 2.45))
