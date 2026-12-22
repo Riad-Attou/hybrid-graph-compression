@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or its run records, please cite the thesis below."
+type: software
+title: "Budget-Aware Hybrid Graph Compression for Node Classification"
+authors:
+  - family-names: Attou
+    given-names: Riad
+    affiliation: "Xi'an Jiaotong University"
+license: MIT
+keywords:
+  - graph neural networks
+  - graph sparsification
+  - graph coarsening
+  - resource budget
+  - minimum reachable budget
+  - hybrid graph compression
+preferred-citation:
+  type: thesis
+  thesis-type: "Master's thesis"
+  title: "Budget-Aware Hybrid Graph Compression for Node Classification: Matching Sparsification and Coarsening at Equal Measured Resource"
+  authors:
+    - family-names: Attou
+      given-names: Riad
+      affiliation: "Xi'an Jiaotong University"
+  institution:
+    name: "Xi'an Jiaotong University"
+  year: 2026

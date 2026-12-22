@@ -1,0 +1,31 @@
+[project]
+name = "hgc"
+version = "0.1.0"
+description = "Budget-aware hybrid graph compression for graph neural networks"
+requires-python = ">=3.11"
+authors = [{name = "Riad Attou"}]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["torch>=2.4", "numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+# scripts/figures.py only. Also needs XeLaTeX and Times New Roman; the
+# figures follow the XJTU submission typography.
+figures = ["matplotlib>=3.8"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+filterwarnings = [
+    "ignore:.*Sparse invariant checks.*:UserWarning",
+    "ignore:.*Sparse CSR tensor support is in beta.*:UserWarning",
+]
