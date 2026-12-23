@@ -202,6 +202,10 @@ unless `--allow-foreign-calibration` is passed, and the achieved ratios then
 describe the GPU that was fitted. A budget on the floating-point operation
 count (`--budget-on analytic`) needs no calibration.
 
+As usual with floating-point work on a GPU, a compressed graph rebuilt on
+another machine can differ from the recorded one by up to about one percent of
+its nodes and edges, at the same budget.
+
 To match budgets on a new GPU, recalibrate there:
 
 1. `scripts/calibrate.py --device cuda --out results/mine/calibration.json`
