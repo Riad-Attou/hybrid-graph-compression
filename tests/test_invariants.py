@@ -1754,7 +1754,7 @@ def test_a_calibration_source_may_be_a_bare_name_or_a_path() -> None:
     """The hardcoded lists were bare names under ``results/``; new ones are not."""
     from calibration_sources import RESULTS, resolve
 
-    assert resolve("gnn_reddit_v2.json") == RESULTS / "gnn_reddit_v2.json"
+    assert resolve("gnn_reddit_runtime.json") == RESULTS / "gnn_reddit_runtime.json"
     assert resolve("/tmp/cluster/run.json") == Path("/tmp/cluster/run.json")
     assert resolve("elsewhere/run.json") == Path("elsewhere/run.json")
 

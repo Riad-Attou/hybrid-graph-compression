@@ -167,7 +167,7 @@ def geometry() -> None:
     print("tab:geometry -- the mix each measure ranks best against the mix that trains best")
     for dataset, proxy_stem, trained_stem in [
             ("ogbn-arxiv", "phase1_arxiv_measured", "arxiv_runtime_measured"),
-            ("Reddit", "phase1_reddit_mass", "gnn_reddit_v2")]:
+            ("Reddit", "phase1_reddit_mass", "gnn_reddit_runtime")]:
         configs = json.load(open(RESULTS / f"{proxy_stem}.json"))["configs"]
         proxy = {(c["budget_ratio"], c["mix"]): c for c in configs
                  if c["matching"] == "ward" and c["seed"] == 0 and c["mix"] in MIXES}

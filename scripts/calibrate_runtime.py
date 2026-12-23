@@ -99,7 +99,7 @@ RESULTS = ROOT / "results"
 #: per-node and per-edge terms separately identifiable at all.
 SOURCES = [
     "gnn_arxiv_purity.json",
-    "gnn_reddit_v2.json",
+    "gnn_reddit_runtime.json",
     "gnn_reddit_purity.json",
     "gnn_reddit_memory.json",
     "gnn_reddit_memory_tight.json",
@@ -130,7 +130,7 @@ SOURCES = [
     # The headline ogbn-arxiv runtime ladder, re-measured post-fix with its own
     # uncompressed anchor (three seeds; only the timings needed remeasuring).
     # This is what `gnn_arxiv_headline.json` should be read as, for runtime.
-    "headline_arxiv_postfix.json",
+    "ladder_arxiv_gcn_d2.json",
     # Reversed mix order, same session: contraction is the cheaper arm whether
     # it runs first or last, so the ordering is physical rather than positional.
     "order_arxiv_rev.json",
@@ -141,8 +141,8 @@ SOURCES = [
     # the transpose-free mean aggregator (`models._MeanSpMM`): the forward
     # before it built the operator's transpose every step. Never pool them
     # with a GraphSAGE timing taken after it.
-    "sage_arxiv_postfix.json",
-    "gcn_d4_b07_postfix.json",
+    "ladder_arxiv_sage.json",
+    "ladder_arxiv_gcn_d4_b07.json",
     # The first Reddit sweep to carry an uncompressed run, so its arms' achieved
     # ratios can be checked against a clock rather than against the price.
     "reddit_runtime_anchor.json",
@@ -547,7 +547,9 @@ def main() -> int:
     # fit that predicts a ladder perfectly and splits it arbitrarily would
     # mislead the solver in precisely the way this whole script exists to stop.
     # Only then prefer a fit that reached the uncompressed graph, then the one
-    # with the most points.
+    # with the most points. Where fits still tie, the first by source file name
+    # is taken: for the depth-2 GCN on ogbn-arxiv that is
+    # `ladder_arxiv_gcn_d2.json`, ahead of `price_arxiv_d2.json`.
     for label, siblings in out["per_source"].items():
         chosen = min(siblings,
                      key=lambda r: (r["weakly_identified"],

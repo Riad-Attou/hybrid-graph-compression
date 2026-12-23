@@ -430,7 +430,7 @@ def _flickr_ladder(tmp_path, value=None, slow=None):
                          step_ms=20.0 * r["budget_ratio"] * factor)
         _journal(path, rows)
     for tag, stamp in (("start", "2026-10-20T01:10:00"), ("end", "2026-10-20T02:30:00")):
-        _journal(tmp_path / f"flickr_session_20261020_0109_{tag}.jsonl",
+        _journal(tmp_path / f"flickr_session_ladder_{tag}.jsonl",
                  [{"session": stamp, "budget_ratio": 1.0, "step_ms": 20.0},
                   {"session": stamp, "budget_ratio": None, "step_ms": 17.2}])
 

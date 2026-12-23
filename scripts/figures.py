@@ -323,7 +323,7 @@ def fig_reversal():
     fig, axes = plt.subplots(1, 2, figsize=(TEXTWIDTH, 3.0))
     panels = [
         ("ogbn-arxiv", "gnn_arxiv_headline", (0.565, 0.712), "contraction wins"),
-        ("Reddit", "gnn_reddit_v2", (0.805, 0.962), "deletion wins"),
+        ("Reddit", "gnn_reddit_runtime", (0.805, 0.962), "deletion wins"),
     ]
     for ax, (title, fname, ylim, verdict) in zip(axes, panels):
         rows, _ = load(fname)
@@ -640,7 +640,7 @@ def fig_cost_terms():
     """Matched reduction rates are not matched cost, and by how much."""
     # The locally refitted coefficients the sweeps actually priced against,
     # read from a sweep file rather than retyped.
-    coef = load("gnn_reddit_v2")[1]["budget_model"]["coef"]
+    coef = load("gnn_reddit_runtime")[1]["budget_model"]["coef"]
     a, b, g = coef["E_dout"], coef["V_din_dout"], coef["V_dout"]
     d = 256
     graphs = [("ogbn-arxiv", 13.7, 169343, 1157799),

@@ -444,7 +444,7 @@ def _rung(q: float) -> float:
 def _achieved(results: Path, name: str, budgets: list[float]) -> dict | None:
     """Each arm's achieved runtime ratio per rung, read raw: the median step of
     its cell over the median anchor step of the session it ran in, timed at
-    that session's start and end (`<name>_session_<stamp>_{start,end}`). A row
+    that session's start and end (`<name>_session_*_{start,end}`). A row
     belongs to the session whose start and end journals bracket its own session
     stamp. ``None`` if any row has no session to be read against."""
     results = Path(results)

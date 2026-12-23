@@ -534,7 +534,7 @@ def table_geometry() -> None:
     rows = []
     for dataset, proxy_stem, trained_stem in (
             ("ogbn-arxiv", "phase1_arxiv_measured", "arxiv_runtime_measured"),
-            ("Reddit", "phase1_reddit_mass", "gnn_reddit_v2")):
+            ("Reddit", "phase1_reddit_mass", "gnn_reddit_runtime")):
         proxy = {(c["budget_ratio"], c["mix"]): c for c in document(proxy_stem)["configs"]
                  if c["matching"] == "ward" and c["seed"] == 0}
         acc: dict[tuple, list[float]] = defaultdict(list)
@@ -723,7 +723,7 @@ def table_forecasts() -> None:
                                   - st.mean(r["test_deployed"] for r in p)), s)
         return out
 
-    reddit = gains("gnn_reddit_purity", "gnn_reddit_v2", lambda r: r["matching"] == "ward")
+    reddit = gains("gnn_reddit_purity", "gnn_reddit_runtime", lambda r: r["matching"] == "ward")
     values = [g for g, _ in reddit.values()]
     rows.append(["Reddit, ceiling steering at the shipped cap", f"{len(values)} cells",
                  f"gains {signed(min(values))} to {signed(max(values))}; the RMSE of the "

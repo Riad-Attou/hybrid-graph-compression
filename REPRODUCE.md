@@ -181,7 +181,7 @@ python scripts/transfer_geometry.py
 
 ### Geometry measures against trained accuracy at matched budget
 
-Label `tab:geometry`. Records: `arxiv_runtime_measured`, `gnn_reddit_v2`, `phase1_arxiv_measured`, `phase1_reddit_mass`.
+Label `tab:geometry`. Records: `arxiv_runtime_measured`, `gnn_reddit_runtime`, `phase1_arxiv_measured`, `phase1_reddit_mass`.
 
 ```sh
 python scripts/transfer_geometry.py
@@ -190,7 +190,7 @@ python scripts/report_tables.py --table tab:geometry
 
 ### Forecasts of the two-branch account on Reddit and ogbn-arxiv
 
-Label `tab:forecasts`. Records: `arxiv_runtime_measured`, `baselines_jc_3090`, `baselines_loukas_3090`, `baselines_reddit_memory`, `cap4_reddit_memory_3090`, `cap64_reddit_memory_3090`, `cap_train_arxiv_14111`, `cap_train_arxiv_4`, `comparison_arxiv_deletion`, `comparison_arxiv_dspar`, `comparison_arxiv_external`, `comparison_arxiv_ward`, `crossing_cap4_3090`, `crossing_jc_3090`, `crossing_loukas_3090`, `crossing_reddit_long_3090`, `crossing_reddit_memory_3090`, `deletion_res_3090`, `edgeless_arxiv`, `edgeless_reddit`, `gnn_arxiv_headline`, `gnn_arxiv_purity`, `gnn_reddit_purity`, `gnn_reddit_v2`, `ladder_reddit_memory_3090`, `ladder_reddit_memory_res_3090`.
+Label `tab:forecasts`. Records: `arxiv_runtime_measured`, `baselines_jc_3090`, `baselines_loukas_3090`, `baselines_reddit_memory`, `cap4_reddit_memory_3090`, `cap64_reddit_memory_3090`, `cap_train_arxiv_14111`, `cap_train_arxiv_4`, `comparison_arxiv_deletion`, `comparison_arxiv_dspar`, `comparison_arxiv_external`, `comparison_arxiv_ward`, `crossing_cap4_3090`, `crossing_jc_3090`, `crossing_loukas_3090`, `crossing_reddit_long_3090`, `crossing_reddit_memory_3090`, `deletion_res_3090`, `edgeless_arxiv`, `edgeless_reddit`, `gnn_arxiv_headline`, `gnn_arxiv_purity`, `gnn_reddit_purity`, `gnn_reddit_runtime`, `ladder_reddit_memory_3090`, `ladder_reddit_memory_res_3090`.
 
 ```sh
 python scripts/report_tables.py --table tab:forecasts
@@ -198,7 +198,7 @@ python scripts/report_tables.py --table tab:forecasts
 
 ### Committed rules and outcomes for the added graphs
 
-Label `tab:predictions`. Records: `amazon-computers_anchor`, `amazon-computers_del_random`, `amazon-computers_del_res`, `amazon-computers_edgeless`, `amazon-computers_external`, `amazon-computers_randmatch`, `amazon-computers_ward4`, `amazon-photo_anchor`, `amazon-photo_del_random`, `amazon-photo_del_res`, `amazon-photo_edgeless`, `amazon-photo_external`, `amazon-photo_randmatch`, `amazon-photo_ward4`, `amazon-ratings_anchor`, `amazon-ratings_del_random`, `amazon-ratings_del_res`, `amazon-ratings_edgeless`, `amazon-ratings_external`, `amazon-ratings_randmatch`, `amazon-ratings_ward4`, `budget_map_flickr`, `citeseer_anchor`, `citeseer_del_random`, `citeseer_del_res`, `citeseer_edgeless`, `citeseer_external`, `citeseer_randmatch`, `citeseer_ward4`, `coauthor-cs_anchor`, `coauthor-cs_del_random`, `coauthor-cs_del_res`, `coauthor-cs_edgeless`, `coauthor-cs_external`, `coauthor-cs_randmatch`, `coauthor-cs_ward4`, `coauthor-physics_anchor`, `coauthor-physics_del_random`, `coauthor-physics_del_res`, `coauthor-physics_edgeless`, `coauthor-physics_external`, `coauthor-physics_randmatch`, `coauthor-physics_ward4`, `cora_anchor`, `cora_del_random`, `cora_del_res`, `cora_edgeless`, `cora_external`, `cora_randmatch`, `cora_ward4`, `dry_amazon-computers_external`, `dry_amazon-computers_randmatch`, `dry_amazon-computers_ward4`, `dry_amazon-photo_external`, `dry_amazon-photo_randmatch`, `dry_amazon-photo_ward4`, `dry_amazon-ratings_external`, `dry_amazon-ratings_randmatch`, `dry_amazon-ratings_ward4`, `dry_citeseer_external`, `dry_citeseer_randmatch`, `dry_citeseer_ward4`, `dry_coauthor-cs_external`, `dry_coauthor-cs_randmatch`, `dry_coauthor-cs_ward4`, `dry_coauthor-physics_external`, `dry_coauthor-physics_randmatch`, `dry_coauthor-physics_ward4`, `dry_cora_external`, `dry_cora_randmatch`, `dry_cora_ward4`, `dry_pubmed_external`, `dry_pubmed_randmatch`, `dry_pubmed_ward4`, `dry_questions_external`, `dry_questions_randmatch`, `dry_questions_ward4`, `dry_roman-empire_external`, `dry_roman-empire_randmatch`, `dry_roman-empire_ward4`, `dry_tolokers_external`, `dry_tolokers_randmatch`, `dry_tolokers_ward4`, `edgeless_reddit`, `flickr_anchor`, `flickr_del_random`, `flickr_del_res`, `flickr_edgeless`, `flickr_external`, `flickr_randmatch`, `flickr_session_20261020_0109_end`, `flickr_session_20261020_0109_start`, `flickr_ward4`, `memory_calibration_reddit2`, `pubmed_anchor`, `pubmed_del_random`, `pubmed_del_res`, `pubmed_edgeless`, `pubmed_external`, `pubmed_randmatch`, `pubmed_ward4`, `questions_anchor`, `questions_del_random`, `questions_del_res`, `questions_edgeless`, `questions_external`, `questions_randmatch`, `questions_ward4`, `reddit2_anchor`, `reddit2_del_random`, `reddit2_del_res`, `reddit2_edgeless`, `reddit2_external`, `reddit2_randmatch`, `reddit2_ward4`, `roman-empire_anchor`, `roman-empire_del_random`, `roman-empire_del_res`, `roman-empire_edgeless`, `roman-empire_external`, `roman-empire_randmatch`, `roman-empire_ward4`, `tolokers_anchor`, `tolokers_del_random`, `tolokers_del_res`, `tolokers_edgeless`, `tolokers_external`, `tolokers_randmatch`, `tolokers_ward4`, `uncompressed_reddit_10seed`.
+Label `tab:predictions`. Records: `amazon-computers_anchor`, `amazon-computers_del_random`, `amazon-computers_del_res`, `amazon-computers_edgeless`, `amazon-computers_external`, `amazon-computers_randmatch`, `amazon-computers_ward4`, `amazon-photo_anchor`, `amazon-photo_del_random`, `amazon-photo_del_res`, `amazon-photo_edgeless`, `amazon-photo_external`, `amazon-photo_randmatch`, `amazon-photo_ward4`, `amazon-ratings_anchor`, `amazon-ratings_del_random`, `amazon-ratings_del_res`, `amazon-ratings_edgeless`, `amazon-ratings_external`, `amazon-ratings_randmatch`, `amazon-ratings_ward4`, `budget_map_flickr`, `citeseer_anchor`, `citeseer_del_random`, `citeseer_del_res`, `citeseer_edgeless`, `citeseer_external`, `citeseer_randmatch`, `citeseer_ward4`, `coauthor-cs_anchor`, `coauthor-cs_del_random`, `coauthor-cs_del_res`, `coauthor-cs_edgeless`, `coauthor-cs_external`, `coauthor-cs_randmatch`, `coauthor-cs_ward4`, `coauthor-physics_anchor`, `coauthor-physics_del_random`, `coauthor-physics_del_res`, `coauthor-physics_edgeless`, `coauthor-physics_external`, `coauthor-physics_randmatch`, `coauthor-physics_ward4`, `cora_anchor`, `cora_del_random`, `cora_del_res`, `cora_edgeless`, `cora_external`, `cora_randmatch`, `cora_ward4`, `dry_amazon-computers_external`, `dry_amazon-computers_randmatch`, `dry_amazon-computers_ward4`, `dry_amazon-photo_external`, `dry_amazon-photo_randmatch`, `dry_amazon-photo_ward4`, `dry_amazon-ratings_external`, `dry_amazon-ratings_randmatch`, `dry_amazon-ratings_ward4`, `dry_citeseer_external`, `dry_citeseer_randmatch`, `dry_citeseer_ward4`, `dry_coauthor-cs_external`, `dry_coauthor-cs_randmatch`, `dry_coauthor-cs_ward4`, `dry_coauthor-physics_external`, `dry_coauthor-physics_randmatch`, `dry_coauthor-physics_ward4`, `dry_cora_external`, `dry_cora_randmatch`, `dry_cora_ward4`, `dry_pubmed_external`, `dry_pubmed_randmatch`, `dry_pubmed_ward4`, `dry_questions_external`, `dry_questions_randmatch`, `dry_questions_ward4`, `dry_roman-empire_external`, `dry_roman-empire_randmatch`, `dry_roman-empire_ward4`, `dry_tolokers_external`, `dry_tolokers_randmatch`, `dry_tolokers_ward4`, `edgeless_reddit`, `flickr_anchor`, `flickr_del_random`, `flickr_del_res`, `flickr_edgeless`, `flickr_external`, `flickr_randmatch`, `flickr_session_ladder_end`, `flickr_session_ladder_start`, `flickr_ward4`, `memory_calibration_reddit2`, `pubmed_anchor`, `pubmed_del_random`, `pubmed_del_res`, `pubmed_edgeless`, `pubmed_external`, `pubmed_randmatch`, `pubmed_ward4`, `questions_anchor`, `questions_del_random`, `questions_del_res`, `questions_edgeless`, `questions_external`, `questions_randmatch`, `questions_ward4`, `reddit2_anchor`, `reddit2_del_random`, `reddit2_del_res`, `reddit2_edgeless`, `reddit2_external`, `reddit2_randmatch`, `reddit2_ward4`, `roman-empire_anchor`, `roman-empire_del_random`, `roman-empire_del_res`, `roman-empire_edgeless`, `roman-empire_external`, `roman-empire_randmatch`, `roman-empire_ward4`, `tolokers_anchor`, `tolokers_del_random`, `tolokers_del_res`, `tolokers_edgeless`, `tolokers_external`, `tolokers_randmatch`, `tolokers_ward4`, `uncompressed_reddit_10seed`.
 
 ```sh
 python scripts/report_tables.py --table tab:predictions
@@ -238,7 +238,7 @@ python scripts/report_tables.py --table tab:step-price
 
 ### Peak-memory coefficients for the depth-2 GCN
 
-Label `tab:memory-model`. Records: `gnn_arxiv_purity`, `gnn_reddit_purity`, `gnn_reddit_v2`, `mem_floor_arxiv`, `mem_uncompressed_arxiv`, `mem_uncompressed_reddit`, `memory_calibration_cluster`.
+Label `tab:memory-model`. Records: `gnn_arxiv_purity`, `gnn_reddit_purity`, `gnn_reddit_runtime`, `mem_floor_arxiv`, `mem_uncompressed_arxiv`, `mem_uncompressed_reddit`, `memory_calibration_cluster`.
 
 ```sh
 python scripts/report_tables.py --table tab:memory-model
@@ -1778,22 +1778,22 @@ python scripts/gnn.py --device cuda --dataset flickr --budget-on runtime --runti
 python scripts/gnn.py --device cuda --dataset flickr --budget-on runtime --runtime-price measured --runtime-calibration results/runtime_calibration_flickr.json --budget-map results/budget_map_flickr.json --quotient mass --ward-weights tight --matchings random_matching --size-cap 4 --deletions resistance --reweights inverse_prob --mixes 1.0 --budgets 0.8592 --seeds 0 1 2 3 4 5 6 7 8 9 --epochs 1500 --patience 100 --save-probs results/rerun/probs/flickr_randmatch --out results/rerun/flickr_randmatch.json --journal results/rerun/flickr_randmatch.jsonl
 ```
 
-### `flickr_session_20261020_0109_end`
+### `flickr_session_ladder_end`
 
 Tables: `tab:predictions`.
 
 ```sh
-python scripts/gnn.py --device cuda --dataset flickr --budget-on runtime --runtime-price measured --runtime-calibration results/runtime_calibration_flickr.json --quotient mass --ward-weights tight --matchings random --deletions random --reweights none --mixes 0.0 --budgets 1.00 --seeds 0 1 --epochs 300 --patience 100000 --out results/rerun/flickr_session_20261020_0109_end.json --journal results/rerun/flickr_session_20261020_0109_end.jsonl
-python scripts/gnn.py --device cuda --dataset flickr --budget-on runtime --runtime-price measured --runtime-calibration results/runtime_calibration_flickr.json --quotient mass --ward-weights tight --no-edges --seeds 0 1 --epochs 300 --patience 100000 --out results/rerun/flickr_session_20261020_0109_end.json --journal results/rerun/flickr_session_20261020_0109_end.jsonl
+python scripts/gnn.py --device cuda --dataset flickr --budget-on runtime --runtime-price measured --runtime-calibration results/runtime_calibration_flickr.json --quotient mass --ward-weights tight --matchings random --deletions random --reweights none --mixes 0.0 --budgets 1.00 --seeds 0 1 --epochs 300 --patience 100000 --out results/rerun/flickr_session_ladder_end.json --journal results/rerun/flickr_session_ladder_end.jsonl
+python scripts/gnn.py --device cuda --dataset flickr --budget-on runtime --runtime-price measured --runtime-calibration results/runtime_calibration_flickr.json --quotient mass --ward-weights tight --no-edges --seeds 0 1 --epochs 300 --patience 100000 --out results/rerun/flickr_session_ladder_end.json --journal results/rerun/flickr_session_ladder_end.jsonl
 ```
 
-### `flickr_session_20261020_0109_start`
+### `flickr_session_ladder_start`
 
 Tables: `tab:predictions`.
 
 ```sh
-python scripts/gnn.py --device cuda --dataset flickr --budget-on runtime --runtime-price measured --runtime-calibration results/runtime_calibration_flickr.json --quotient mass --ward-weights tight --matchings random --deletions random --reweights none --mixes 0.0 --budgets 1.00 --seeds 0 1 --epochs 300 --patience 100000 --out results/rerun/flickr_session_20261020_0109_start.json --journal results/rerun/flickr_session_20261020_0109_start.jsonl
-python scripts/gnn.py --device cuda --dataset flickr --budget-on runtime --runtime-price measured --runtime-calibration results/runtime_calibration_flickr.json --quotient mass --ward-weights tight --no-edges --seeds 0 1 --epochs 300 --patience 100000 --out results/rerun/flickr_session_20261020_0109_start.json --journal results/rerun/flickr_session_20261020_0109_start.jsonl
+python scripts/gnn.py --device cuda --dataset flickr --budget-on runtime --runtime-price measured --runtime-calibration results/runtime_calibration_flickr.json --quotient mass --ward-weights tight --matchings random --deletions random --reweights none --mixes 0.0 --budgets 1.00 --seeds 0 1 --epochs 300 --patience 100000 --out results/rerun/flickr_session_ladder_start.json --journal results/rerun/flickr_session_ladder_start.jsonl
+python scripts/gnn.py --device cuda --dataset flickr --budget-on runtime --runtime-price measured --runtime-calibration results/runtime_calibration_flickr.json --quotient mass --ward-weights tight --no-edges --seeds 0 1 --epochs 300 --patience 100000 --out results/rerun/flickr_session_ladder_start.json --journal results/rerun/flickr_session_ladder_start.jsonl
 ```
 
 ### `flickr_ward4`
@@ -1831,12 +1831,6 @@ Tables: `tab:datasets`, `tab:floors`.
 
 ```sh
 python scripts/gnn.py --device cuda --dataset ogbn-arxiv --archs gcn --depths 2 4 --budgets 0.5 1.0 --mixes 0.0 --matchings ward --seeds 0 --out results/rerun/floor_arxiv_rev.json --journal results/rerun/floor_arxiv_rev.jsonl --fresh --ward-weights loose
-```
-
-### `gcn_d4_b07_postfix`
-
-```sh
-python scripts/gnn.py --device cuda --dataset ogbn-arxiv --archs gcn --depths 4 --budgets 1.0 0.7 --mixes 0.0 0.5 1.0 --matchings ward --seeds 0 --out results/rerun/gcn_d4_b07_postfix.json --journal results/rerun/gcn_d4_b07_postfix.jsonl --fresh --size-cap 14111 --ward-weights loose
 ```
 
 ### `gnn_arxiv_headline`
@@ -1877,19 +1871,33 @@ Tables: `tab:forecasts`, `tab:memory-model`.
 python scripts/gnn.py --device cuda --dataset reddit --budgets 0.5 0.3 --mixes 0.5 1.0 --matchings ward --impurity-weight 10 --seeds 0 1 2 3 4 5 6 7 8 9 --out results/rerun/gnn_reddit_purity.json --journal results/rerun/gnn_reddit_purity.jsonl --size-cap 19413 --ward-weights loose
 ```
 
-### `gnn_reddit_v2`
+### `gnn_reddit_runtime`
 
 Tables: `tab:forecasts`, `tab:geometry`, `tab:memory-model`.
 
 ```sh
-python scripts/gnn.py --device cuda --dataset reddit --budgets 0.7 0.5 0.3 --mixes 0.0 0.5 1.0 --matchings ward --seeds 0 1 2 3 4 5 6 7 8 9 --out results/rerun/gnn_reddit_v2.json --journal results/rerun/gnn_reddit_v2.jsonl --size-cap 19413 --ward-weights loose
+python scripts/gnn.py --device cuda --dataset reddit --budgets 0.7 0.5 0.3 --mixes 0.0 0.5 1.0 --matchings ward --seeds 0 1 2 3 4 5 6 7 8 9 --out results/rerun/gnn_reddit_runtime.json --journal results/rerun/gnn_reddit_runtime.jsonl --size-cap 19413 --ward-weights loose
 ```
 
-### `headline_arxiv_postfix`
+### `ladder_arxiv_gcn_d2`
 
 ```sh
-python scripts/gnn.py --device cuda --dataset ogbn-arxiv --archs gcn --depths 2 --budgets 1.0 0.8 0.7 0.6 --mixes 0.0 0.5 1.0 --matchings ward --seeds 0 1 2 --out results/rerun/headline_arxiv_postfix.json --journal results/rerun/headline_arxiv_postfix.jsonl --fresh --size-cap 14111 --ward-weights loose
+python scripts/gnn.py --device cuda --dataset ogbn-arxiv --archs gcn --depths 2 --budgets 1.0 0.8 0.7 0.6 --mixes 0.0 0.5 1.0 --matchings ward --seeds 0 1 2 --out results/rerun/ladder_arxiv_gcn_d2.json --journal results/rerun/ladder_arxiv_gcn_d2.jsonl --fresh --size-cap 14111 --ward-weights loose
 ```
+
+### `ladder_arxiv_gcn_d4_b07`
+
+```sh
+python scripts/gnn.py --device cuda --dataset ogbn-arxiv --archs gcn --depths 4 --budgets 1.0 0.7 --mixes 0.0 0.5 1.0 --matchings ward --seeds 0 --out results/rerun/ladder_arxiv_gcn_d4_b07.json --journal results/rerun/ladder_arxiv_gcn_d4_b07.jsonl --fresh --size-cap 14111 --ward-weights loose
+```
+
+### `ladder_arxiv_sage`
+
+```sh
+python scripts/gnn.py --device cuda --dataset ogbn-arxiv --archs sage --depths 2 4 --budgets 1.0 0.8 0.7 0.6 --mixes 0.0 0.5 1.0 --matchings ward --seeds 0 --out results/rerun/ladder_arxiv_sage.json --journal results/rerun/ladder_arxiv_sage.jsonl --fresh --size-cap 14111 --ward-weights loose
+```
+
+Earlier version of the code. Recorded when GraphSAGE built the transpose of its operator at every step; a re-run with the published code gives the same accuracies and different step times and peak memory.
 
 ### `ladder_cap14111_arxiv`
 
@@ -2653,14 +2661,6 @@ python scripts/calibrate_runtime.py --audit --out results/rerun/runtime_calibrat
 ```sh
 python scripts/calibrate_runtime.py results/price_boot_flickr.json --out results/rerun/runtime_calibration_flickr.json
 ```
-
-### `sage_arxiv_postfix`
-
-```sh
-python scripts/gnn.py --device cuda --dataset ogbn-arxiv --archs sage --depths 2 4 --budgets 1.0 0.8 0.7 0.6 --mixes 0.0 0.5 1.0 --matchings ward --seeds 0 --out results/rerun/sage_arxiv_postfix.json --journal results/rerun/sage_arxiv_postfix.jsonl --fresh --size-cap 14111 --ward-weights loose
-```
-
-Earlier version of the code. Recorded when GraphSAGE built the transpose of its operator at every step; a re-run with the published code gives the same accuracies and different step times and peak memory.
 
 ### `seeds_arxiv_deletion`
 

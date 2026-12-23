@@ -63,7 +63,7 @@ RESULTS = ROOT / "results"
 # smaller one.
 SOURCES = [
     "gnn_arxiv_purity.json",
-    "gnn_reddit_v2.json",
+    "gnn_reddit_runtime.json",
     "gnn_reddit_purity.json",
     "mem_uncompressed_arxiv.json",
     "mem_floor_arxiv.json",
