@@ -2,6 +2,9 @@
 
 Master's thesis, Riad Attou, Xi'an Jiaotong University, 2026, supervised by Prof. Minnan Luo.
 
+The thesis is in [`thesis/thesis.pdf`](thesis/thesis.pdf). This repository holds
+its text, the code behind it and the commands that rebuild its results.
+
 Graph neural networks are widely used for node classification, but full-batch
 training on large graphs is costly in time and memory. A graph can be shrunk
 by deleting edges or by merging nodes. The two operations affect training cost
@@ -19,13 +22,14 @@ measured-budget graphs, and within 0.08 points on average, against 0.82 and
 
 | Path | Contents |
 |---|---|
+| `thesis/` | The thesis: the PDF, its LaTeX source, bibliography and figures (`latexmk -pdf thesis.tex` builds it) |
 | `src/hgc/` | The library: graphs and propagation, node contraction, edge deletion, the budgeted allocation rule, the cost and memory models, and the compared operators |
 | `scripts/` | Experiment sweeps, platform calibration, and the reports that print every table and figure of the thesis |
 | `tests/` | Correctness tests |
 | `splits/` | Committed random splits for the graphs that ship none (Coauthor, Amazon) |
 | `REPRODUCE.md` | The command behind every table, figure and recorded experiment |
 | `pyproject.toml`, `requirements-lock.txt` | The package, and the exact package set of the RTX 4060 Laptop GPU platform |
-| `LICENSE`, `LICENSE-RECORDS.md` | The licences of the code and of the run records |
+| `LICENSE`, `LICENSE-RECORDS.md`, `thesis/LICENSE.md` | The licences of the code, of the run records and of the thesis |
 | `CITATION.cff` | The citation of the thesis |
 
 The run records are published separately, as described under Rebuilding the
@@ -57,7 +61,9 @@ python3 -m venv .venv
 
 The package needs Python 3.11 or later. The experiments need a CUDA GPU.
 `scripts/figures.py` also needs the `figures` extra
-(`pip install -e ".[figures]"`), XeLaTeX and Times New Roman.
+(`pip install -e ".[figures]"`), a TeX distribution and poppler. With
+`HGC_FIGURE_TYPEFACE=latin-modern` it draws the figures as `thesis/` shows them.
+By default it uses XeLaTeX and Times New Roman, which must then be installed.
 
 ## Tests
 
@@ -252,9 +258,9 @@ comparison across operator families also needs a per-arm budget map
 
 Copyright (c) 2026 Riad Attou and Xi'an Jiaotong University
 
-The code is licensed under the MIT licence (`LICENSE`). The run records are
-licensed under the Creative Commons Attribution 4.0 International licence
-(`LICENSE-RECORDS.md`).
+The code is licensed under the MIT licence (`LICENSE`). The thesis in `thesis/`
+and the run records are licensed under the Creative Commons Attribution 4.0
+International licence (`thesis/LICENSE.md`, `LICENSE-RECORDS.md`).
 
 ## Citation
 

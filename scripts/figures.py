@@ -10,7 +10,9 @@ constant with its provenance. Nothing is retyped from a note without saying
 so.
 
 Needs the `figures` extra (matplotlib), XeLaTeX and Times New Roman, since
-the figures follow the XJTU submission typography -- see scripts/figstyle.py.
+the figures follow the XJTU submission typography. With
+HGC_FIGURE_TYPEFACE=latin-modern they need pdfLaTeX and Latin Modern instead --
+see scripts/figstyle.py.
 """
 from __future__ import annotations
 
@@ -26,7 +28,7 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figstyle import (  # noqa: E402
     ARMS, CON, DEL, FLOORC, INK, INK2, INK3, MIX, RULE, TEXTWIDTH,
-    as_percent, band, save, save_panels, series_line, tidy, use_style,
+    as_percent, band, fit_cell, save, save_panels, series_line, tidy, use_style,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -632,6 +634,7 @@ def fig_purity():
         t.set_color(INK2)
     tidy(bx, grid="both")
     fig.tight_layout(w_pad=3.0)
+    fit_cell(fig, ax, 2)
     return save_panels(fig, FIGDIR / "purity", [(ax, bx)])[0]
 
 

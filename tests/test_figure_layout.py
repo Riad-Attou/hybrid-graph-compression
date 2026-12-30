@@ -101,3 +101,45 @@ def test_panels_split_at_half_the_authored_width(tmp_path):
         info = subprocess.check_output(["pdfinfo", path], text=True)
         width = float(re.search(r"Page size:\s+([\d.]+)", info).group(1))
         assert width == pytest.approx(158 / 25.4 * 72 / 2, abs=0.02)
+
+
+def test_the_typeface_is_chosen_by_the_environment(monkeypatch):
+    import figstyle
+
+    monkeypatch.delenv("HGC_FIGURE_TYPEFACE", raising=False)
+    figstyle.use_style()
+    assert figstyle.plt.rcParams["font.serif"] == ["Times New Roman"]
+    assert figstyle.plt.rcParams["pgf.texsystem"] == "xelatex"
+    monkeypatch.setenv("HGC_FIGURE_TYPEFACE", "latin-modern")
+    figstyle.use_style()
+    assert figstyle.plt.rcParams["pgf.texsystem"] == "pdflatex"
+    assert "Times" not in figstyle.plt.rcParams["pgf.preamble"]
+    monkeypatch.setenv("HGC_FIGURE_TYPEFACE", "comic")
+    with pytest.raises(ValueError, match="comic"):
+        figstyle.typeface()
+
+
+@pytest.mark.parametrize("label, changes", [("0.5", False), ("a label far too wide", True)])
+def test_a_panel_is_narrowed_only_when_it_overruns_its_cell(monkeypatch, tmp_path, label, changes):
+    for program in ("pdflatex", "pdftocairo", "kpsewhich"):
+        if not shutil.which(program):
+            pytest.skip(f"Figure export requires {program}")
+    if subprocess.run(["kpsewhich", "lmodern.sty"], capture_output=True).returncode:
+        pytest.skip("Figure export requires Latin Modern")
+
+    import figstyle
+
+    monkeypatch.setenv("HGC_FIGURE_TYPEFACE", "latin-modern")
+    figstyle.use_style()
+    fig, (ax, bx) = figstyle.plt.subplots(1, 2, figsize=(figstyle.TEXTWIDTH, 2.0))
+    ax.set_position([0.10, 0.2, 0.36, 0.7])
+    bx.set_position([0.62, 0.2, 0.30, 0.7])
+    ax.set_yticks([0.5], [label])
+    before = ax.get_position().bounds
+    figstyle.fit_cell(fig, ax, 2)
+    after = ax.get_position().bounds
+    assert (after != before) is changes
+    assert after[:2] == before[:2] and after[3] == before[3]
+    width = ax.get_tightbbox(fig.canvas.get_renderer()).width / fig.dpi
+    assert width + 2 * figstyle.plt.rcParams["savefig.pad_inches"] <= figstyle.TEXTWIDTH / 2
+    figstyle.plt.close(fig)

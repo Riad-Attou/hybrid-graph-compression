@@ -10,8 +10,8 @@ dependencies = ["torch>=2.4", "numpy>=1.26", "scipy>=1.11"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
-# scripts/figures.py only. Also needs XeLaTeX and Times New Roman; the
-# figures follow the XJTU submission typography.
+# scripts/figures.py only. Also needs a TeX distribution, and XeLaTeX with
+# Times New Roman unless HGC_FIGURE_TYPEFACE=latin-modern is set.
 figures = ["matplotlib>=3.8"]
 
 [build-system]

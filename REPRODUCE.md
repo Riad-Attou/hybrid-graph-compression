@@ -16,7 +16,7 @@ published records stay as they are. Create that directory once:
 mkdir -p results/rebuilt/
 ```
 
-Each table is listed by its caption and its label in the thesis source, with
+Each table is listed by its caption and its label in `thesis/thesis.tex`, with
 the records it is computed from and the command that prints it.
 
 ### Agreement between target and measured resource use
@@ -254,10 +254,10 @@ python scripts/budget_map.py --dataset ogbn-arxiv --out results/rebuilt/budget_m
 
 ### Figures
 
-Building the figures needs the `figures` extra, XeLaTeX and Times New Roman. Without `HGC_FIGURE_DIR`, `scripts/figures.py` writes them to `thesis/figures/`.
+Building the figures needs the `figures` extra, a TeX distribution with Latin Modern, and poppler. The command below draws them as `thesis/thesis.pdf` shows them. Without `HGC_FIGURE_TYPEFACE` they need XeLaTeX and Times New Roman. Without `HGC_FIGURE_DIR`, `scripts/figures.py` writes them to `thesis/figures/`.
 
 ```sh
-HGC_FIGURE_DIR=results/rebuilt/figures python scripts/figures.py
+HGC_FIGURE_TYPEFACE=latin-modern HGC_FIGURE_DIR=results/rebuilt/figures python scripts/figures.py
 ```
 
 ### Further reports

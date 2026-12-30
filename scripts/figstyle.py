@@ -4,9 +4,12 @@ One place decides type, palette and the recurring annotations, so the figures
 read as one set rather than as five separately-styled plots. Import this, never
 re-derive a colour or a font here.
 
-Type follows the XJTU submission: Times New Roman text and Latin/digit maths
-alphabets, with Latin Modern mathematical symbols. The PGF backend uses
-XeLaTeX and the installed fonts selected by the submission class.
+Type follows the document the figures are set in, chosen by the environment
+variable ``HGC_FIGURE_TYPEFACE``. ``times`` (the default) is the university
+submission: Times New Roman text and Latin/digit maths alphabets, with Latin
+Modern mathematical symbols, set by XeLaTeX from the installed fonts.
+``latin-modern`` is the public edition: Latin Modern text and maths, set by
+pdfLaTeX from the fonts of the TeX distribution.
 
 **Size the figure, not the includegraphics.** Every figure is authored at
 exactly ``TEXTWIDTH`` (158 mm), so ``\\includegraphics[width=\\textwidth]`` scales by 1.0
@@ -15,6 +18,8 @@ and the point sizes below are the sizes that reach the page. Placing one at
 with the body text.
 """
 from __future__ import annotations
+
+import os
 
 import matplotlib
 matplotlib.use("pgf")
@@ -52,6 +57,36 @@ ARMS = [(0.0, DEL, "pure deletion"),
         (0.5, MIX, "even mixture"),
         (1.0, CON, "pure contraction")]
 
+# ── type ─────────────────────────────────────────────────────────────────
+TYPEFACES = {
+    "times": {
+        "font.serif": ["Times New Roman"],
+        "pgf.texsystem": "xelatex",
+        "pgf.preamble": (
+            r"\usepackage{lmodern}\usepackage{amsmath}\usepackage{mathspec}"
+            r"\setallmainfonts{Times New Roman}"
+        ),
+    },
+    "latin-modern": {
+        "font.serif": ["Latin Modern Roman"],
+        "pgf.texsystem": "pdflatex",
+        "pgf.preamble": (
+            r"\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath}"
+            # The text writes the budget tolerance as \epsilon.
+            r"\let\varepsilon\epsilon"
+        ),
+    },
+}
+
+
+def typeface() -> str:
+    """The typeface ``HGC_FIGURE_TYPEFACE`` names; ``times`` when it is unset."""
+    name = os.environ.get("HGC_FIGURE_TYPEFACE") or "times"
+    if name not in TYPEFACES:
+        raise ValueError(f"HGC_FIGURE_TYPEFACE is {name!r}; "
+                         f"it must be one of {', '.join(TYPEFACES)}")
+    return name
+
 
 def use_style() -> None:
     """Reset rcParams and apply the house style. Call at the top of a figure."""
@@ -59,13 +94,8 @@ def use_style() -> None:
     plt.rcParams.update({
         "text.usetex": True,
         "font.family": "serif",
-        "font.serif": ["Times New Roman"],
-        "pgf.texsystem": "xelatex",
         "pgf.rcfonts": False,
-        "pgf.preamble": (
-            r"\usepackage{lmodern}\usepackage{amsmath}\usepackage{mathspec}"
-            r"\setallmainfonts{Times New Roman}"
-        ),
+        **TYPEFACES[typeface()],
         "font.size": 9,
         "axes.labelsize": 9,
         "xtick.labelsize": 8.5,
@@ -132,6 +162,24 @@ def band(ax, x0, x1, label=None, labely=None):
     if label:
         ax.annotate(label, xy=((x0 + x1) / 2, labely), ha="center", va="top",
                     fontsize=7.2, color=INK2, linespacing=1.3)
+
+
+def fit_cell(fig, ax, n):
+    """Narrow ``ax`` from the right until its panel fits a cell of ``TEXTWIDTH / n``.
+
+    Latin Modern sets wider labels than Times New Roman, so a panel laid out
+    for one can overrun its cell in the other. A panel that fits is unchanged.
+    """
+    pad = plt.rcParams["savefig.pad_inches"]
+    for _ in range(20):
+        width = ax.get_tightbbox(fig.canvas.get_renderer()).width / fig.dpi
+        excess = width + 2 * pad - fig.get_figwidth() / n
+        if excess <= 0:
+            return
+        box = ax.get_position()
+        ax.set_position([box.x0, box.y0,
+                         box.width - (excess + 0.005) / fig.get_figwidth(), box.height])
+    raise ValueError("The panel does not fit its cell")
 
 
 def save(fig, path):
