@@ -166,7 +166,7 @@ command. The thesis uses 15 graphs:
 
 | `--dataset` | File | Source |
 |---|---|---|
-| `reddit` | `data/reddit.zip` | <https://data.dgl.ai/dataset/reddit.zip> |
+| `reddit` | `data/reddit.zip` | <https://s3.us-west-2.amazonaws.com/dgl-data/dataset/reddit.zip> |
 | `ogbn-arxiv` | `data/arxiv.zip` | <https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip> |
 | `reddit2` | `data/reddit2/` | GraphSAINT release |
 | `flickr` | `data/flickr/` | GraphSAINT release |

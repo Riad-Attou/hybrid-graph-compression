@@ -28,7 +28,7 @@ DATASETS = {
     "ogbn-arxiv": {"archive": "data/arxiv.zip",
                    "url": "https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip"},
     "reddit": {"archive": "data/reddit.zip",
-               "url": "https://data.dgl.ai/dataset/reddit.zip"},
+               "url": "https://s3.us-west-2.amazonaws.com/dgl-data/dataset/reddit.zip"},
     "ogbn-products": {"archive": "data/products.zip",
                       "url": "https://snap.stanford.edu/ogb/data/"
                              "nodeproppred/products.zip"},
